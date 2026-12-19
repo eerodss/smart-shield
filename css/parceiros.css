@@ -145,6 +145,7 @@
 /* FORMULÁRIO */
 
 .formulario {
+  scroll-margin-top: 110px; /* o menu fixo não cobre o título */
   width: min(760px, 90%);
   margin: 120px auto;
 }

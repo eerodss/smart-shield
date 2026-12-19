@@ -1,0 +1,470 @@
+/* Final da home: escada do cadastro à parceria.
+   A linha laranja é a borda da escada e deságua no bloco final. */
+.passos {
+  --laranja: #ff4e00;
+  --piso: #111;
+  --linha: 4px;
+  --r: 30px; /* raio das curvas da linha */
+  --degrau: 52px; /* quanto cada passo sobe */
+  margin: 110px 8% 90px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.5fr);
+  grid-template-rows: auto auto;
+}
+
+.passos-topo {
+  grid-column: 1 / 4;
+  grid-row: 1;
+  padding: 6px 40px 30px 0;
+}
+
+.passos-topo h2 {
+  font-size: clamp(48px, 5.3vw, 104px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  max-width: 9.5em;
+  text-wrap: balance;
+}
+
+.passos-topo p {
+  margin-top: 22px;
+  max-width: 24em;
+  color: #b5b5b5;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.passos-caminho {
+  display: contents;
+  list-style: none;
+}
+
+.passos-passo {
+  position: relative;
+  grid-row: 2;
+  padding: 28px 26px 32px 30px;
+  background: var(--piso);
+  border-top: var(--linha) solid var(--laranja);
+}
+
+.passos-p1 {
+  margin-top: calc(var(--degrau) * 2);
+  border-radius: 0 0 0 var(--r);
+}
+
+.passos-p2 {
+  margin-top: var(--degrau);
+}
+
+.passos-p2,
+.passos-p3 {
+  border-top-left-radius: var(--r);
+}
+
+.passos-num {
+  display: block;
+  font-size: 68px;
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: var(--laranja);
+}
+
+.passos-passo h3,
+.passos-final h3 {
+  margin: 18px 0 8px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.passos-passo p {
+  color: #b5b5b5;
+  font-size: 16px;
+  line-height: 1.55;
+  max-width: 21em;
+  text-wrap: balance;
+}
+
+/* chegada */
+.passos-chegada {
+  grid-column: 4;
+  grid-row: 1 / 3;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 36px 36px 40px;
+  background: var(--laranja);
+  color: #000;
+  border-radius: var(--r) var(--r) var(--r) 0;
+}
+
+.passos-maquina {
+  margin: 0;
+  aspect-ratio: 1200 / 590;
+  overflow: hidden;
+}
+
+.passos-maquina img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 51%;
+  /* o recorte tem um furo atrás do carrinho; sem isto o laranja vaza por ele */
+  background: linear-gradient(#1a1a1a, #1a1a1a) 44% 55% / 9.2% 7.6% no-repeat;
+  /* some com o corte seco da sombra no arquivo */
+  -webkit-mask-image: linear-gradient(#000 93%, transparent 99%);
+  mask-image: linear-gradient(#000 93%, transparent 99%);
+}
+
+.passos-final .passos-num {
+  color: #000;
+  font-size: 112px;
+}
+
+.passos-final h3 {
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.passos-final p {
+  font-size: 17px;
+  line-height: 1.5;
+  max-width: 24em;
+  text-wrap: balance;
+}
+
+.passos-botao {
+  display: block;
+  margin-top: 26px;
+  padding: 19px 12px;
+  border-radius: 14px;
+  background: #050505;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.passos-botao:hover {
+  background: #262626;
+  transform: translateY(-3px);
+}
+
+.passos-botao:focus-visible {
+  outline: 3px solid #050505;
+  outline-offset: 4px;
+}
+
+@media (min-width: 1000px) {
+  /* curva que liga um degrau ao próximo */
+  .passos-passo::after {
+    content: "";
+    position: absolute;
+    right: calc(var(--linha) * -1);
+    bottom: 100%;
+    z-index: 1;
+    width: var(--r);
+    height: var(--r);
+    background: radial-gradient(
+      circle at 0 0,
+      transparent calc(var(--r) - var(--linha) - 0.5px),
+      var(--laranja) calc(var(--r) - var(--linha)) calc(var(--r) - 0.5px),
+      var(--piso) var(--r)
+    );
+  }
+  .passos-p2::before,
+  .passos-p3::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: calc(var(--linha) * -1);
+    width: var(--r);
+    height: calc(var(--degrau) - var(--r) + var(--linha) + 1px);
+    border: solid var(--laranja);
+    border-width: var(--linha) 0 0 var(--linha);
+    border-top-left-radius: var(--r);
+  }
+  /* a última curva encosta no bloco laranja */
+  .passos-p3::after {
+    right: 0;
+    background: radial-gradient(
+      circle at 0 0,
+      transparent calc(var(--r) - 0.5px),
+      var(--laranja) var(--r)
+    );
+  }
+}
+
+@media (min-width: 1000px) and (max-width: 1240px) {
+  .passos-passo {
+    padding: 24px 16px 32px 20px;
+  }
+  .passos-chegada {
+    padding: 28px 24px;
+  }
+  .passos-botao {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .passos {
+    --degrau: 72px;
+  }
+  .passos-topo p {
+    font-size: 21px;
+  }
+  .passos-passo {
+    padding: 36px 36px 48px;
+  }
+  .passos-num {
+    font-size: 84px;
+  }
+  .passos-passo h3 {
+    font-size: 28px;
+  }
+  .passos-passo p {
+    font-size: 18px;
+  }
+  .passos-chegada {
+    padding: 44px 44px 48px;
+  }
+  .passos-final .passos-num {
+    font-size: 148px;
+  }
+  .passos-final h3 {
+    font-size: 44px;
+  }
+  .passos-final p {
+    font-size: 20px;
+  }
+  .passos-botao {
+    padding: 22px 12px;
+    font-size: 19px;
+  }
+}
+
+/* tablet e celular: a mesma escada, agora descendo */
+@media (max-width: 999px) {
+  .passos {
+    --r: 20px;
+    --degrau: 40px;
+    margin: 80px 6% 70px;
+    display: block;
+  }
+  .passos-topo {
+    padding: 0 0 36px;
+  }
+  .passos-topo h2 {
+    font-size: clamp(42px, 8vw, 68px);
+  }
+  .passos-caminho {
+    display: block;
+  }
+  .passos-passo {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 16px;
+    margin-top: 0;
+    padding: 24px 22px 30px 24px;
+    border: 0;
+    border-left: var(--linha) solid var(--laranja);
+    border-radius: 0 0 0 var(--r);
+  }
+  .passos-p1 {
+    border-top-right-radius: var(--r);
+  }
+  .passos-p2 {
+    margin-left: var(--degrau);
+  }
+  .passos-p3 {
+    margin-left: calc(var(--degrau) * 2);
+    border-radius: 0;
+  }
+  .passos-num {
+    font-size: 52px;
+  }
+  .passos-passo h3 {
+    margin: 0;
+  }
+  .passos-passo p {
+    grid-column: 1 / 3;
+    margin-top: 14px;
+    max-width: 34em;
+  }
+  /* curva de saída de cada degrau */
+  .passos-p1::before,
+  .passos-p2::before {
+    content: "";
+    position: absolute;
+    left: calc(var(--linha) * -1);
+    bottom: 0;
+    width: calc(var(--degrau) - var(--r) + var(--linha) + 1px);
+    height: var(--r);
+    border: solid var(--laranja);
+    border-width: 0 0 var(--linha) var(--linha);
+    border-bottom-left-radius: var(--r);
+  }
+  /* curva de entrada no degrau seguinte */
+  .passos-p2::after,
+  .passos-p3::after {
+    content: "";
+    position: absolute;
+    right: 100%;
+    top: calc(var(--linha) * -1);
+    width: var(--r);
+    height: var(--r);
+    background: radial-gradient(
+      circle at 0 100%,
+      transparent calc(var(--r) - var(--linha) - 0.5px),
+      var(--laranja) calc(var(--r) - var(--linha)) calc(var(--r) - 0.5px),
+      var(--piso) var(--r)
+    );
+  }
+  /* a linha se abre no bloco final */
+  .passos-p3::before {
+    content: "";
+    position: absolute;
+    right: 100%;
+    bottom: 0;
+    width: calc(var(--r) + var(--linha));
+    height: var(--r);
+    background: radial-gradient(
+      circle at 0 0,
+      transparent calc(var(--r) - 0.5px),
+      var(--laranja) var(--r)
+    );
+  }
+  .passos-chegada {
+    padding: 28px 24px 26px;
+    border-radius: var(--r) 0 var(--r) var(--r);
+  }
+  .passos-final .passos-num {
+    font-size: 88px;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 999px) {
+  .passos {
+    --r: 26px;
+    --degrau: 56px;
+  }
+  .passos-passo {
+    padding: 30px 32px 36px;
+  }
+  .passos-chegada {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    padding: 36px;
+  }
+  .passos-maquina {
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 639px) {
+  .passos {
+    --r: 14px;
+    --degrau: 22px;
+    margin: 64px 6% 60px;
+  }
+  .passos-topo {
+    padding-bottom: 26px;
+  }
+  .passos-topo h2 {
+    font-size: clamp(36px, 10.6vw, 52px);
+  }
+  .passos-topo p {
+    margin-top: 14px;
+    font-size: 17px;
+  }
+  .passos-passo {
+    padding: 18px 16px 22px 20px;
+  }
+  .passos-num {
+    font-size: 42px;
+  }
+  .passos-passo p {
+    margin-top: 8px;
+  }
+  .passos-chegada {
+    gap: 16px;
+    padding: 20px 20px 22px;
+  }
+  .passos-final .passos-num {
+    font-size: 68px;
+  }
+  .passos-botao {
+    margin-top: 18px;
+  }
+  .passos-chegada {
+    border-radius: 14px 0 26px 26px;
+  }
+  .passos-final {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 16px;
+  }
+  .passos-final h3 {
+    margin: 0;
+  }
+  .passos-final p,
+  .passos-botao {
+    grid-column: 1 / 3;
+  }
+  .passos-final p {
+    margin-top: 14px;
+  }
+}
+
+/* entrada: a linha percorre os passos na ordem */
+@keyframes passos-percorre {
+  from {
+    clip-path: inset(-70px 100% 0 0);
+  }
+  to {
+    clip-path: inset(-70px -6px 0 0);
+  }
+}
+
+@media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
+  .passos.show .passos-caminho > li {
+    animation: passos-percorre 0.26s linear backwards;
+  }
+  .passos.show .passos-caminho > .passos-p1 {
+    animation-delay: 0.15s;
+  }
+  .passos.show .passos-caminho > .passos-p2 {
+    animation-delay: 0.41s;
+  }
+  .passos.show .passos-caminho > .passos-p3 {
+    animation-delay: 0.67s;
+  }
+  .passos.show .passos-caminho > .passos-chegada {
+    animation-duration: 0.45s;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    animation-delay: 0.93s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .passos,
+  .passos-botao {
+    transition: none;
+  }
+  .passos-botao:hover {
+    transform: none;
+  }
+}
