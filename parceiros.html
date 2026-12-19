@@ -225,7 +225,6 @@
                 type="checkbox"
                 name="interesse"
                 value="aluguel"
-                data-alvo="sub-aluguel"
               />
               <span>Máquina de aluguel (bloqueada)</span>
             </label>
@@ -234,7 +233,6 @@
                 type="checkbox"
                 name="interesse"
                 value="venda"
-                data-alvo="sub-venda"
               />
               <span>Máquina de venda (desbloqueada)</span>
             </label>
@@ -243,82 +241,8 @@
                 type="checkbox"
                 name="interesse"
                 value="insumos"
-                data-alvo="sub-insumos"
               />
               <span>Insumos / Acessórios</span>
-            </label>
-          </div>
-        </div>
-
-        <div class="subopcoes" id="sub-aluguel" hidden>
-          <h4>Máquina de aluguel</h4>
-          <div class="form-row">
-            <div class="form-group">
-              <label for="aluguel-qtd">Quantidade desejada</label>
-              <select id="aluguel-qtd" name="aluguel-qtd">
-                <option value="1 máquina">1 máquina</option>
-                <option value="2 máquinas">2 máquinas</option>
-                <option value="3 ou mais">3 ou mais</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="aluguel-prazo">Prazo de contrato</label>
-              <select id="aluguel-prazo" name="aluguel-prazo">
-                <option value="12 meses">12 meses</option>
-                <option value="24 meses">24 meses</option>
-                <option value="36 meses">36 meses</option>
-                <option value="48 meses">48 meses</option>
-                <option value="60 meses">60 meses</option>
-              </select>
-            </div>
-          </div>
-        </div>
-
-        <div class="subopcoes" id="sub-venda" hidden>
-          <h4>Máquina de venda</h4>
-          <div class="form-row">
-            <div class="form-group">
-              <label for="venda-qtd">Quantidade desejada</label>
-              <select id="venda-qtd" name="venda-qtd">
-                <option value="1 máquina">1 máquina</option>
-                <option value="2 máquinas">2 máquinas</option>
-                <option value="3 ou mais">3 ou mais</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="venda-pagamento"
-                >Forma de pagamento de interesse</label
-              >
-              <select id="venda-pagamento" name="venda-pagamento">
-                <option value="PIX à vista">PIX à vista</option>
-                <option value="Cartão parcelado">Cartão parcelado</option>
-              </select>
-            </div>
-          </div>
-        </div>
-
-        <div class="subopcoes" id="sub-insumos" hidden>
-          <h4>Insumos/Acessórios</h4>
-          <div class="opcoes-interesse">
-            <label class="checkbox-opcao">
-              <input type="checkbox" name="insumo-tipo" value="Películas" />
-              <span>Películas</span>
-            </label>
-            <label class="checkbox-opcao">
-              <input
-                type="checkbox"
-                name="insumo-tipo"
-                value="Produtos de limpeza"
-              />
-              <span>Materiais para aplicação</span>
-            </label>
-            <label class="checkbox-opcao">
-              <input
-                type="checkbox"
-                name="insumo-tipo"
-                value="Acessórios (tapete, etc)"
-              />
-              <span>Cabos e Carregadores</span>
             </label>
           </div>
         </div>
@@ -479,7 +403,7 @@
     </a>
 
     <script src="js/main.js"></script>
-    <script src="js/parceiros.js"></script>
-    <script src="js/parceiros-supabase.js"></script>
+    <script src="js/parceiros.js?v=2"></script>
+    <script src="js/parceiros-supabase.js?v=2"></script>
   </body>
 </html>

@@ -92,18 +92,10 @@ if (selectEstado && selectCidade) {
   });
 }
 
-// mostrar/esconder subopções de acordo com o interesse marcado
+// opções de "O que você precisa?"
 const checkboxesInteresse = document.querySelectorAll(
   'input[name="interesse"]',
 );
-checkboxesInteresse.forEach((checkbox) => {
-  checkbox.addEventListener("change", () => {
-    const alvo = document.querySelector(`#${checkbox.dataset.alvo}`);
-    if (alvo) {
-      alvo.hidden = !checkbox.checked;
-    }
-  });
-});
 
 // envio do formulário (por enquanto via WhatsApp, sem banco de dados ainda)
 const formParceiro = document.querySelector("#formParceiro");
@@ -129,28 +121,10 @@ if (formParceiro) {
       return;
     }
 
-    const detalhes = [];
-
-    if (interesses.includes("aluguel")) {
-      detalhes.push(
-        `Aluguel: ${document.querySelector("#aluguel-qtd")?.value || ""} | Prazo: ${document.querySelector("#aluguel-prazo")?.value || ""}`,
-      );
-    }
-
-    if (interesses.includes("venda")) {
-      detalhes.push(
-        `Venda: ${document.querySelector("#venda-qtd")?.value || ""} | Pagamento: ${document.querySelector("#venda-pagamento")?.value || ""}`,
-      );
-    }
-
-    if (interesses.includes("insumos")) {
-      const insumosSelecionados = Array.from(
-        document.querySelectorAll('input[name="insumo-tipo"]:checked'),
-      )
-        .map((c) => c.value)
-        .join(", ");
-      detalhes.push(`Insumos: ${insumosSelecionados || "Nenhum selecionado"}`);
-    }
+    // na mensagem vai o texto que aparece no formulário
+    const precisa = Array.from(checkboxesInteresse)
+      .filter((c) => c.checked)
+      .map((c) => c.closest("label").textContent.trim());
 
     const mensagem = encodeURIComponent(
       `Olá! Gostaria de ser parceiro da Smart Shield.\n\n` +
@@ -158,8 +132,7 @@ if (formParceiro) {
         `Contato: ${contato}\n` +
         `Estado: ${estado}\n` +
         `Cidade: ${cidade}\n` +
-        `Interesses: ${interesses.join(", ")}\n` +
-        `${detalhes.join("\n")}`,
+        `O que precisa: ${precisa.join(", ")}`,
     );
 
     const whatsappUrl = `https://wa.me/554499485216?text=${mensagem}`;

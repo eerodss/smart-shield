@@ -23,19 +23,7 @@ document.addEventListener(
     // mesmas regras do formulário: sem isso nada é enviado
     if (!nome || !contato || !estado || !cidade || interesses.length === 0) return;
 
-    const insumos = dados.getAll("insumo-tipo").map((i) => String(i).slice(0, 60)).slice(0, 6);
-    const registro = {
-      nome,
-      contato,
-      estado,
-      cidade,
-      interesses,
-      aluguel_qtd: interesses.includes("aluguel") ? texto("aluguel-qtd", 40) : null,
-      aluguel_prazo: interesses.includes("aluguel") ? texto("aluguel-prazo", 40) : null,
-      venda_qtd: interesses.includes("venda") ? texto("venda-qtd", 40) : null,
-      venda_pagamento: interesses.includes("venda") ? texto("venda-pagamento", 40) : null,
-      insumo_tipo: interesses.includes("insumos") && insumos.length ? insumos : null,
-    };
+    const registro = { nome, contato, estado, cidade, interesses };
 
     fetch(SUPABASE_URL + "/rest/v1/site_parceiros", {
       method: "POST",
