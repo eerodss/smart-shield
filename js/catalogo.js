@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", () => {
+aoCarregar(() => {
   // parte que cria os cards
   const grid = document.querySelector(".products-grid");
   if (!grid) return;

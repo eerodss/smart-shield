@@ -1,5 +1,5 @@
 // parte do destaque
-document.addEventListener("DOMContentLoaded", () => {
+aoCarregar(() => {
   const grid = document.querySelector(".featured-grid");
   if (!grid) return;
   const destaques = produtos.filter((produto) => produto.destaque);
@@ -11,13 +11,13 @@ document.addEventListener("DOMContentLoaded", () => {
     grid.innerHTML += `
         <div class="featured-card"
             style="--hover-rotate:${rotacao}deg;"
-            onclick="window.location.href='./individual.html?id=${produto.id}'">
-            <span class="badge ${produto.badgeClass}">${produto.badge}</span>
-            <img src="${produto.imagem}" alt="${produto.nome}" loading="lazy">
-            <h3>${produto.nome}</h3>
+            onclick="window.location.href='./individual.html?id=${encodeURIComponent(produto.id)}'">
+            <span class="badge ${esc(produto.badgeClass)}">${esc(produto.badge)}</span>
+            <img src="${esc(produto.imagem)}" alt="${esc(produto.nome)}" loading="lazy">
+            <h3>${esc(produto.nome)}</h3>
             <div class="description-wrapper"
-                data-full="${produto.descricao}">
-                <p>${produto.descricao}</p>
+                data-full="${esc(produto.descricao)}">
+                <p>${esc(produto.descricao)}</p>
             </div>
         </div>
     `;

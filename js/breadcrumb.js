@@ -28,10 +28,10 @@ function criarBreadcrumb() {
             <a href="./catalogo.html">Catálogo</a>
 
             <span class="separator">></span>
-            <a href="./catalogo.html?categoria=${produto.categoria}">${categorias[produto.categoria]}</a>
+            <a href="./catalogo.html?categoria=${encodeURIComponent(produto.categoria)}">${esc(categorias[produto.categoria])}</a>
 
             <span class="separator">></span>
-            <span>${produto.nome}</span>
+            <span>${esc(produto.nome)}</span>
         `;
   }
 

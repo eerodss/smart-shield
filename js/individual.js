@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", () => {
+aoCarregar(() => {
   // identificar o html pelo id
   const urlParams = new URLSearchParams(window.location.search);
   const id = urlParams.get("id");
@@ -44,12 +44,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <section class="hero">
     <div class="hero-image">
-        <img src="${produto.imagem}" alt="${produto.nome}">
+        <img src="${esc(produto.imagem)}" alt="${esc(produto.nome)}">
     </div>
     <div class="hero-content">
-        <span class="badge ${produto.badgeClass}">${produto.badge}</span> 
-        <h1>${produto.nome}</h1>
-        <p class="subtitle">${produto.subtitulo}</p>
+        <span class="badge ${esc(produto.badgeClass)}">${esc(produto.badge)}</span> 
+        <h1>${esc(produto.nome)}</h1>
+        <p class="subtitle">${esc(produto.subtitulo)}</p>
         <button onclick="window.open('${whatsappLink}','_blank')">Ver Disponibilidade</button>
     </div>
 
@@ -63,8 +63,8 @@ document.addEventListener("DOMContentLoaded", () => {
           .map(
             (feature) => `
             <div class="feature">
-                <h3>${feature.titulo}</h3>
-                <p>${feature.texto}</p>
+                <h3>${esc(feature.titulo)}</h3>
+                <p>${esc(feature.texto)}</p>
             </div>
         `,
           )
@@ -80,13 +80,13 @@ document.addEventListener("DOMContentLoaded", () => {
             (stat) => `
             <div class="stat">
                 <div class="stat-header">
-                    <span>${stat.nome}</span>
-                    <span class="stat-value" data-value="${stat.valor}">0%</span>
+                    <span>${esc(stat.nome)}</span>
+                    <span class="stat-value" data-value="${Number(stat.valor) || 0}">0%</span>
                 </div>
                 <div class="bar">
                     <div
                         class="fill"
-                        data-width="${stat.valor}%">
+                        data-width="${Number(stat.valor) || 0}%">
                     </div>
                 </div>
             </div>
@@ -97,8 +97,8 @@ document.addEventListener("DOMContentLoaded", () => {
 </section>
 
 <section class="cta">
-    <h2>${produto.cta.titulo}</h2>
-    <button onclick="window.open('${whatsappLink}','_blank')">${produto.cta.botao}</button>
+    <h2>${esc(produto.cta.titulo)}</h2>
+    <button onclick="window.open('${whatsappLink}','_blank')">${esc(produto.cta.botao)}</button>
 </section>
 
 <section class="related-products">

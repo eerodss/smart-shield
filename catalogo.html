@@ -11,33 +11,6 @@
 <link rel="icon" type="image/png" href="imagens/fav.png">
 </head>
 
-<script>
-    fetch("/api/produtos")
-        .then(response => response.json())
-        .then(produtos => {
-            const lista = document.querySelector("#lista-produtos");
-            produtos.forEach(produto => {
-
-                const card = document.createElement("div");
-                card.classList.add("product-card");
-                card.innerHTML = `
-                    <img src="${produto.imagem}" alt="${produto.nome}">
-
-                    <div class="product-info">
-                        <h3>${produto.nome}</h3>
-                        <p>${produto.categoria}</p>
-                        <p>${produto.descricao}</p>
-                    </div>
-                `;
-                lista.appendChild(card);
-            }, console.log("Produtos carregados com sucesso:", produtos)
-            )
-        })
-        .catch(error => {
-            console.error("Erro ao buscar produtos:", error);
-        });
-</script>
-
 <body>
 <header>
     <div class="logo" id="logo">
@@ -217,6 +190,7 @@
 <script src="js/breadcrumb.js"></script>
 <script src="js/cards.js"></script>
 <script src="js/produtos.js"></script>
+<script src="js/produtos-db.js"></script>
 <script src="js/catalogo.js"></script>
 
 </body>
