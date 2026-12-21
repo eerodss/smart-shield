@@ -466,6 +466,17 @@
   /* folga de 8px à direita: a curva de cada degrau passa um pouco da borda */
   clip-path: inset(-70px calc((1 - var(--e)) * 108% - 8px) 0 0);
 }
+/* o recorte transforma cada degrau numa camada própria; sem esta ordem,
+   o degrau seguinte cobre a ponta da curva que vem do anterior */
+.passos-trilho.passos-fixa .passos-p1 {
+  z-index: 3;
+}
+.passos-trilho.passos-fixa .passos-p2 {
+  z-index: 2;
+}
+.passos-trilho.passos-fixa .passos-p3 {
+  z-index: 1;
+}
 .passos-trilho.passos-fixa .passos-topo {
   opacity: 1;
 }
