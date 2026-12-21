@@ -429,36 +429,36 @@
   }
 }
 
-/* entrada: a linha percorre os passos na ordem */
-@keyframes passos-percorre {
-  from {
-    clip-path: inset(-70px 100% 0 0);
-  }
-  to {
-    clip-path: inset(-70px -6px 0 0);
-  }
+/* rolagem: cada parte aparece conforme a página desce.
+   O js/passos.js escreve --e (0 a 1) em cada passo; sem js tudo fica visível. */
+.passos-passo,
+.passos-chegada {
+  --e: 1;
 }
-
-@media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
-  .passos.show .passos-caminho > li {
-    animation: passos-percorre 0.26s linear backwards;
-  }
-  .passos.show .passos-caminho > .passos-p1 {
-    animation-delay: 0.15s;
-  }
-  .passos.show .passos-caminho > .passos-p2 {
-    animation-delay: 0.41s;
-  }
-  .passos.show .passos-caminho > .passos-p3 {
-    animation-delay: 0.67s;
-  }
-  .passos.show .passos-caminho > .passos-chegada {
-    animation-duration: 0.45s;
-    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-    animation-delay: 0.93s;
-  }
+.passos-trilho.passos-viva .passos-passo,
+.passos-trilho.passos-viva .passos-chegada {
+  opacity: calc(0.15 + var(--e) * 0.85);
+  transform: translateY(calc((1 - var(--e)) * 28px));
 }
-
+/* desktop: a seção fica parada e a linha vai se desenhando */
+.passos-trilho.passos-fixa .passos {
+  position: sticky;
+  top: var(--topo, 90px);
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.passos-trilho.passos-fixa {
+  margin: 110px 0 90px;
+}
+.passos-trilho.passos-fixa .passos-passo,
+.passos-trilho.passos-fixa .passos-chegada {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(-70px calc((1 - var(--e)) * 100%) 0 0);
+}
+.passos-trilho.passos-fixa .passos-topo {
+  opacity: 1;
+}
 @media (prefers-reduced-motion: reduce) {
   .passos,
   .passos-botao {
