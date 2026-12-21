@@ -165,6 +165,15 @@
 }
 
 @media (min-width: 1000px) {
+  /* tapa a fresta de meio pixel entre um degrau e outro */
+  .passos-p1,
+  .passos-p2 {
+    margin-right: -1px;
+  }
+  .passos-passo.passos-p1::after,
+  .passos-passo.passos-p2::after {
+    right: calc(var(--linha) * -1 + 1px);
+  }
   /* curva que liga um degrau ao próximo */
   .passos-passo::after {
     content: "";
@@ -454,7 +463,8 @@
 .passos-trilho.passos-fixa .passos-chegada {
   opacity: 1;
   transform: none;
-  clip-path: inset(-70px calc((1 - var(--e)) * 100%) 0 0);
+  /* folga de 8px à direita: a curva de cada degrau passa um pouco da borda */
+  clip-path: inset(-70px calc((1 - var(--e)) * 108% - 8px) 0 0);
 }
 .passos-trilho.passos-fixa .passos-topo {
   opacity: 1;
